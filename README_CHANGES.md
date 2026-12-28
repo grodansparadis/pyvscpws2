@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - Added pyvscp to dependencies (06c92df)
 - Initial check in (cc338ac)
 - Initial commit (63d4963)
