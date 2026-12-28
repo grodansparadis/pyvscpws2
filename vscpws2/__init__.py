@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-# FILE: vscp.py
+# FILE: __init__.py
 #
-# This file is part of the VSCP (http://www.vscp.org)
+# This file is part of the VSCP (https://www.vscp.org)
 #
 # The MIT License (MIT)
 #
-# Copyright (c) 2000-2017 Ake Hedman, Grodans Paradis AB <info@grodansparadis.com>
+# Copyright (c) 2000-2026 Ake Hedman, Grodans Paradis AB <info@grodansparadis.com>
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -25,9 +25,22 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-__all__ = ["ws2"]
+"""VSCP websocket ws2 client for Python.
+
+Connect to a VSCP websocket server (vscpl2drv-websocksrv or a device that
+exports the interface) with the ws2 JSON protocol: authenticate, send events and
+receive events, with the event format of the current VSCP library
+(nanosecond Unix timestamps).
+"""
+
+from ._common import format_guid, make_filter, new_event, parse_guid, event_timestamp_ns
+from ._wsbase import WsError, encrypt_credentials
+from .ws2 import Ws2Client
 from . import ws2
+
+__all__ = ["Ws2Client", "WsError", "ws2", "new_event", "make_filter", "parse_guid",
+           "format_guid", "event_timestamp_ns", "encrypt_credentials"]
 
 __author__ = 'Ake Hedman'
 __email__ = 'akhe@grodansparadis.com'
-__version__ = '0.0.1'
+__version__ = '1.0.0'
